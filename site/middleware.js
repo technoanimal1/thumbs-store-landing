@@ -44,6 +44,8 @@ export default function middleware(request) {
   }
   if (GONE.has(path)) return gone()
   if (path === '/terms') return Response.redirect(WWW + '/license', 301)
+  // /docs was the old API docs URL (crawled Aug); the live docs are the API page.
+  if (path === '/docs' || path.startsWith('/docs/')) return Response.redirect(WWW + '/casino-game-thumbnails-api', 301)
   if (path.startsWith('/blog/')) {
     const slug = path.slice(6).replace(/\/$/, '')
     if (slug && !REAL_POSTS.has(slug)) return Response.redirect(WWW + '/blog', 301)
